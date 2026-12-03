@@ -20,10 +20,15 @@ import (
 )
 
 const (
-	httpClientTimeout = 30 * time.Second
-	dialTimeout       = 10 * time.Second
-	fetchRetryDelay   = time.Second
-	fetchRetryCount   = 5
+	// httpClientTimeout bounds the whole request, including reading the
+	// body. vpngate.net is slow and the list is ~1 MB (every row carries a
+	// base64 OpenVPN config), so 30s was routinely too short on real links.
+	httpClientTimeout = 2 * time.Minute
+	// responseHeaderTimeout still fails fast when the server never answers.
+	responseHeaderTimeout = 30 * time.Second
+	dialTimeout           = 10 * time.Second
+	fetchRetryDelay       = time.Second
+	fetchRetryCount       = 5
 )
 
 // vpnList is the URL of the vpngate server list API. It is a var so tests
@@ -112,7 +117,9 @@ var countryAliases = map[string]string{
 // configurations keep sane timeouts (TLS handshake, response header,
 // idle connections) instead of a zero-value transport.
 func baseTransport() *http.Transport {
-	return http.DefaultTransport.(*http.Transport).Clone()
+	transport := http.DefaultTransport.(*http.Transport).Clone()
+	transport.ResponseHeaderTimeout = responseHeaderTimeout
+	return transport
 }
 
 // createHTTPClient creates an HTTP client with optional proxy configuration
