@@ -1,5 +1,11 @@
 # vpngate
 
+> **attackframeOS fork** of [davegallant/vpngate](https://github.com/davegallant/vpngate).
+> Adds tolerant parsing of the vpngate.net server list (bare `"` in the
+> operator Message column no longer breaks `vpngate list` / `connect`).
+> Homebrew and winget packages below install **upstream**, not this fork;
+> use *Build from source* to get the fork.
+
 This is a client for [vpngate.net](https://www.vpngate.net/).
 
 ![vpngate](vpngate.gif)
@@ -56,7 +62,7 @@ Once the release is extracted, open Command Prompt *as Administrator*, and run v
 Ensure that [go](https://golang.org/doc/install) is installed.
 
 ```shell
-CGO_ENABLED=0 go install github.com/davegallant/vpngate@latest
+CGO_ENABLED=0 go install github.com/attackframeOS/vpngate@latest
 ```
 
 Ensure that the go bin path is discoverable:

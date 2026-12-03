@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/davegallant/vpngate/pkg/vpn"
+	"github.com/attackframeOS/vpngate/pkg/vpn"
 )
 
 const (

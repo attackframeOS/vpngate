@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/davegallant/vpngate/pkg/util"
+	"github.com/attackframeOS/vpngate/pkg/util"
 )
 
 const serverCachefile = "servers.json"

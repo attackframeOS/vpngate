@@ -5,7 +5,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/davegallant/vpngate/pkg/util"
+	"github.com/attackframeOS/vpngate/pkg/util"
 )
 
 // State is the on-disk record of a running daemon, written by the

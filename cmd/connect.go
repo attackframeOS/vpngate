@@ -17,9 +17,9 @@ import (
 	"github.com/rs/zerolog/log"
 	"github.com/spf13/cobra"
 
-	"github.com/davegallant/vpngate/pkg/daemon"
-	"github.com/davegallant/vpngate/pkg/util"
-	"github.com/davegallant/vpngate/pkg/vpn"
+	"github.com/attackframeOS/vpngate/pkg/daemon"
+	"github.com/attackframeOS/vpngate/pkg/util"
+	"github.com/attackframeOS/vpngate/pkg/vpn"
 )
 
 var (

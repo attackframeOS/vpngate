@@ -85,7 +85,7 @@ Use three groups separated by blank lines:
 
 1. Standard library
 2. Third-party packages
-3. Local packages (`github.com/davegallant/vpngate/...`)
+3. Local packages (`github.com/attackframeOS/vpngate/...`)
 
 ```go
 import (
@@ -96,7 +96,7 @@ import (
     "github.com/rs/zerolog/log"
     "github.com/spf13/cobra"
 
-    "github.com/davegallant/vpngate/pkg/vpn"
+    "github.com/attackframeOS/vpngate/pkg/vpn"
 )
 ```
 
@@ -182,7 +182,7 @@ Key dependencies (see `go.mod`):
 - `golang.org/x/net` - SOCKS5 proxy support
 
 `--version` is injected at build time: `cmd.version` is a `var` set via
-`-ldflags "-X github.com/davegallant/vpngate/cmd.version=X.Y.Z"` by both
+`-ldflags "-X github.com/attackframeOS/vpngate/cmd.version=X.Y.Z"` by both
 the justfile `build` recipe (version read from the latest versioned
 CHANGELOG.md entry) and `.goreleaser.yaml`. Plain `go build` reports
 `dev`.

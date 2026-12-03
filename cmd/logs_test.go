@@ -6,7 +6,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/davegallant/vpngate/pkg/daemon"
+	"github.com/attackframeOS/vpngate/pkg/daemon"
 )
 
 func TestLogsNoLogYet(t *testing.T) {

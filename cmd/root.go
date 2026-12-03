@@ -8,7 +8,7 @@ import (
 )
 
 // version is the release version, injected at build time via
-// -ldflags "-X github.com/davegallant/vpngate/cmd.version=X.Y.Z"
+// -ldflags "-X github.com/attackframeOS/vpngate/cmd.version=X.Y.Z"
 // (see the justfile build recipe and .goreleaser.yaml). It stays "dev"
 // for ad-hoc `go build` invocations without the flag.
 var version = "dev"

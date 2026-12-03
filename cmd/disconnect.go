@@ -7,7 +7,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/davegallant/vpngate/pkg/daemon"
+	"github.com/attackframeOS/vpngate/pkg/daemon"
 )
 
 func init() {

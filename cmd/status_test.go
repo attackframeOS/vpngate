@@ -9,7 +9,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/davegallant/vpngate/pkg/daemon"
+	"github.com/attackframeOS/vpngate/pkg/daemon"
 )
 
 // captureStdout redirects os.Stdout for the duration of fn and returns

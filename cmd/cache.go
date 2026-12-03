@@ -6,7 +6,7 @@ import (
 	"github.com/rs/zerolog/log"
 	"github.com/spf13/cobra"
 
-	"github.com/davegallant/vpngate/pkg/vpn"
+	"github.com/attackframeOS/vpngate/pkg/vpn"
 )
 
 func init() {

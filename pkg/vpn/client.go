@@ -11,7 +11,7 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/davegallant/vpngate/pkg/exec"
+	"github.com/attackframeOS/vpngate/pkg/exec"
 )
 
 // dataCiphers is the data-channel cipher list offered to the server.

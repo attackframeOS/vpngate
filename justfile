@@ -9,7 +9,7 @@ export CGO_ENABLED := "0"
 
 # Builds the binary
 build:
-    go build -ldflags "-X github.com/davegallant/vpngate/cmd.version={{version}}" -o {{bin}}
+    go build -ldflags "-X github.com/attackframeOS/vpngate/cmd.version={{version}}" -o {{bin}}
 
 # Run unit tests
 test:

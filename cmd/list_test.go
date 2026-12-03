@@ -3,7 +3,7 @@ package cmd
 import (
 	"testing"
 
-	"github.com/davegallant/vpngate/pkg/vpn"
+	"github.com/attackframeOS/vpngate/pkg/vpn"
 	"github.com/stretchr/testify/assert"
 )
 

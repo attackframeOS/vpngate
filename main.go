@@ -3,7 +3,7 @@ package main
 import (
 	"os"
 
-	"github.com/davegallant/vpngate/cmd"
+	"github.com/attackframeOS/vpngate/cmd"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 )

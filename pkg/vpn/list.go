@@ -3,6 +3,8 @@ package vpn
 import (
 	"bytes"
 	"context"
+	"encoding/csv"
+	"errors"
 	"fmt"
 	"io"
 	"net"
@@ -14,7 +16,7 @@ import (
 	"github.com/rs/zerolog/log"
 	"golang.org/x/net/proxy"
 
-	"github.com/davegallant/vpngate/pkg/util"
+	"github.com/attackframeOS/vpngate/pkg/util"
 )
 
 const (
@@ -53,8 +55,41 @@ func parseVpnList(r io.Reader) (*[]Server, error) {
 	serverList = bytes.TrimSuffix(serverList, []byte("*\r\n"))
 	serverList = bytes.ReplaceAll(serverList, []byte(`\"`), []byte{})
 
-	if err := csvutil.Unmarshal(serverList, &servers); err != nil {
+	// vpngate.net's feed is not strictly RFC 4180: volunteer operators can
+	// put bare double quotes in the free-text Message column (e.g.
+	// `We recommend connecting using "host"`), which makes a strict CSV
+	// reader reject the entire list. Read leniently and skip any single row
+	// that still cannot be decoded rather than failing the whole fetch.
+	csvReader := csv.NewReader(bytes.NewReader(serverList))
+	csvReader.LazyQuotes = true
+	csvReader.FieldsPerRecord = -1
+
+	dec, err := csvutil.NewDecoder(csvReader)
+	if err != nil {
 		return nil, fmt.Errorf("unable to parse CSV: %w", err)
+	}
+
+	skipped := 0
+	for {
+		var s Server
+		err := dec.Decode(&s)
+		if errors.Is(err, io.EOF) {
+			break
+		}
+		if err != nil {
+			skipped++
+			log.Debug().Err(err).Msg("Skipping malformed vpn server row")
+			continue
+		}
+		servers = append(servers, s)
+	}
+
+	if skipped > 0 {
+		log.Warn().Msgf("Skipped %d malformed vpn server row(s)", skipped)
+	}
+
+	if len(servers) == 0 {
+		return nil, errors.New("unable to parse CSV: no vpn servers found")
 	}
 
 	for i := range servers {

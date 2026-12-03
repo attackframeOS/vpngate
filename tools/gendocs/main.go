@@ -9,7 +9,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/davegallant/vpngate/cmd"
+	"github.com/attackframeOS/vpngate/cmd"
 	"github.com/spf13/cobra/doc"
 )
 

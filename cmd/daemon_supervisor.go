@@ -13,9 +13,9 @@ import (
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 
-	"github.com/davegallant/vpngate/pkg/daemon"
-	"github.com/davegallant/vpngate/pkg/util"
-	"github.com/davegallant/vpngate/pkg/vpn"
+	"github.com/attackframeOS/vpngate/pkg/daemon"
+	"github.com/attackframeOS/vpngate/pkg/util"
+	"github.com/attackframeOS/vpngate/pkg/vpn"
 )
 
 // supervisor owns a single daemon's lifecycle: it launches openvpn,

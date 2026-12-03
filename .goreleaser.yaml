@@ -25,7 +25,7 @@ builds:
       - goos: windows
         goarch: arm
     ldflags:
-      - -s -w -X github.com/davegallant/vpngate/cmd.version={{.Version}}
+      - -s -w -X github.com/attackframeOS/vpngate/cmd.version={{.Version}}
     mod_timestamp: "{{ .CommitTimestamp }}"
 archives:
   - format_overrides:
@@ -44,47 +44,9 @@ changelog:
       - "^test:"
 release:
   github:
-    owner: davegallant
+    owner: attackframeOS
     name: vpngate
 
-# Check https://goreleaser.com/customization/homebrew/
-brews:
-  - homepage: "https://github.com/davegallant/homebrew-public"
-    description: "a client for vpngate.net"
-    directory: Formula
-    commit_author:
-      name: davegallant
-      email: davegallant@gmail.com
-    repository:
-      owner: davegallant
-      name: homebrew-public
-
-# Check https://goreleaser.com/customization/winget/
-winget:
-  - name: vpngate
-    publisher: davegallant
-    package_identifier: davegallant.vpngate
-    short_description: "a client for vpngate.net"
-    license: "GPL-3.0-or-later"
-    license_url: "https://github.com/davegallant/vpngate/blob/main/LICENSE"
-    homepage: "https://github.com/davegallant/vpngate"
-    commit_author:
-      name: davegallant
-      email: davegallant@gmail.com
-    tags:
-      - vpn
-      - openvpn
-      - cli
-    dependencies:
-      - package_identifier: OpenVPNTechnologies.OpenVPN
-    skip_upload: false
-    repository:
-      owner: davegallant
-      name: winget-pkgs
-      branch: "{{.ProjectName}}-{{.Version}}"
-      pull_request:
-        enabled: true
-        base:
-          owner: microsoft
-          name: winget-pkgs
-          branch: master
+# Homebrew and winget publishing are disabled in the attackframeOS fork:
+# those taps belong to upstream (davegallant/vpngate). See the upstream
+# .goreleaser.yaml if you want to publish to your own tap.
